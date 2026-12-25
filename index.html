@@ -7,7 +7,14 @@
 <meta name="description" content="I edit videos for coaches, consultants and educators, and design the graphics, thumbnails and posts that go with them. One consistent look across everything.">
 <meta name="theme-color" content="#E4E0D6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mohamedelsherief.com/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedelsherief.com/">
+<meta property="og:image" content="https://mohamedelsherief.com/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You record. I handle the rest. Mohamed El Sherief, video editing and design.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Mohamed El Sherief | Video editing, motion graphics &amp; design">
 <meta property="og:description" content="You record. I handle the rest.">
 
@@ -114,6 +121,16 @@ a.ul:hover{color:var(--blue)}
 .logo .bars i:nth-child(4){background:var(--orange)}
 .nav{display:none;gap:28px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .nav a{transition:color .18s}
+.hdr-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.menu-btn{width:44px;height:44px;padding:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:transparent;border:var(--bd);cursor:pointer}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--ink);transition:transform .18s}
+.menu-btn[aria-expanded="true"] i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+@media (max-width:999.98px){
+  .nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--paper-light);border-top:var(--bd);border-bottom:var(--bd);font-size:14px}
+  .nav.open a{padding:16px var(--padx);border-bottom:1px solid rgba(21,21,21,.18)}
+  .nav.open a:last-child{border-bottom:0}
+}
 .nav a:hover{color:var(--blue)}
 .hdr-cta{flex-shrink:0;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;white-space:nowrap;transition:background .18s,color .18s}
 .hdr-cta:hover,.hdr-cta:focus-visible{background:var(--blue);color:var(--white)}
@@ -226,6 +243,7 @@ a.ul:hover{color:var(--blue)}
 .slot-tag{position:absolute;left:0;top:0;z-index:3;display:inline-flex;align-items:center;background:var(--paper);border-right:var(--bd);border-bottom:var(--bd);padding:5px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .slot-btn{position:absolute;inset:0;z-index:2;display:grid;place-content:center;width:100%;height:100%;background:transparent;border:0;cursor:pointer;padding:0}
 .play{width:68px;height:68px;border-radius:50%;background:var(--paper);border:var(--bd);box-shadow:4px 4px 0 var(--ink);display:grid;place-content:center;transition:background .18s,box-shadow .18s,transform .18s}
+.slot-16 .slot-btn{place-content:end start;padding:clamp(12px,2.4vw,28px)}
 .play::after{content:"";margin-left:5px;border-left:19px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent}
 .slot-btn:hover .play,.slot-btn:focus-visible .play{background:var(--blue);box-shadow:6px 6px 0 var(--ink);transform:translate(-1px,-1px)}
 .slot-btn:hover .play::after,.slot-btn:focus-visible .play::after{border-left-color:var(--white)}
@@ -358,7 +376,12 @@ body.sticky-on .sticky-cta{display:block}
    ============================================================ */
 @media (max-width:759.98px){
   .brand-name{font-size:15px}
+  .brand{gap:9px}
+  .hdr-in{gap:10px}
   .chip{min-height:40px}
+  .slot-16 .slot-btn{padding:8px}
+  .slot-16 .play{width:44px;height:44px;box-shadow:3px 3px 0 var(--ink)}
+  .slot-16 .play::after{margin-left:4px;border-left-width:13px;border-top-width:8px;border-bottom-width:8px}
   .hdr-cta{padding:10px 12px}
   .foot{padding-bottom:100px}
   .steps li{padding-right:0}
@@ -377,11 +400,15 @@ body.sticky-on .sticky-cta{display:block}
   .faq-a{padding-left:36px;padding-right:0}
   .rings{left:-260px;width:560px;height:560px}
 }
+@media (max-width:359.98px){
+  .brand-name{display:none}
+}
 @media (min-width:760px){
   .collage{max-width:480px}
 }
 @media (min-width:1000px){
   .nav{display:flex}
+  .menu-btn{display:none}
 }
 @media (min-width:1120px){
   .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
@@ -418,14 +445,17 @@ body.sticky-on .sticky-cta{display:block}
       <span class="brand-name">Mohamed El Sherief</span>
     </a>
 
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" id="nav" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
       <a href="#about">About</a>
     </nav>
 
-    <a class="hdr-cta" href="#contact"><span class="cta-long">Start a project</span><span class="cta-short">Contact</span></a>
+    <div class="hdr-act">
+      <a class="hdr-cta" href="#contact"><span class="cta-long">Start a project</span><span class="cta-short">Contact</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    </div>
   </div>
   <div class="prog-track"><div class="prog" id="prog"></div></div>
 </header>
@@ -463,22 +493,22 @@ body.sticky-on .sticky-cta{display:block}
         <div style="position:absolute;inset:0;transform:rotate(3deg);background:#0070B0;overflow:hidden;box-shadow:4px 5px 0 rgba(21,21,21,.14)"><div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background-image:radial-gradient(rgba(21,21,21,.22) 0.9px,transparent 1.4px),url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 .35 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');background-size:5px 5px,160px 160px"></div></div>
       </div>
       <div data-layer="4" style="position:absolute;left:44%;top:1%;width:34%;aspect-ratio:658/603;transition:transform .3s ease-out;will-change:transform">
-        <img src="assets/hero/film-clapperboard.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(11deg);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
+        <img src="assets/hero/film-clapperboard.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(11deg);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
       </div>
       <div data-layer="5" style="position:absolute;left:3%;top:26%;width:21%;aspect-ratio:536/796;transition:transform .3s ease-out;will-change:transform">
-        <img src="assets/hero/vintage-microphone.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(-12deg);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
+        <img src="assets/hero/vintage-microphone.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(-12deg);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
       </div>
       <div data-layer="6" style="position:absolute;left:54%;top:32%;width:46%;aspect-ratio:838/565;transition:transform .3s ease-out;will-change:transform">
-        <img src="assets/hero/film-strip.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(-14deg);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
+        <img src="assets/hero/film-strip.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(-14deg);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
       </div>
       <div data-layer="7" style="position:absolute;left:3%;top:24%;width:94%;height:73%;transition:transform .3s ease-out;will-change:transform">
-        <img src="assets/hero/cupped-hands.png" alt="" style="position:absolute;left:0;top:11.7%;width:100%;aspect-ratio:1020/687;display:block;clip-path:polygon(0 30%,100% 30%,100% 100%,0 100%);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
-        <img src="assets/hero/vintage-tv.png" alt="" style="position:absolute;left:15.5%;top:0;width:69%;aspect-ratio:918/768;display:block;filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
-        <img src="assets/hero/cupped-hands.png" alt="" style="position:absolute;left:0;top:11.7%;width:100%;aspect-ratio:1020/687;display:block;clip-path:polygon(0 58%,22% 56%,40% 62%,50% 70%,60% 62%,78% 56%,100% 58%,100% 100%,0 100%)">
+        <img src="assets/hero/cupped-hands.webp" alt="" style="position:absolute;left:0;top:11.7%;width:100%;aspect-ratio:1020/687;display:block;clip-path:polygon(0 30%,100% 30%,100% 100%,0 100%);filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
+        <img src="assets/hero/vintage-tv.webp" alt="" style="position:absolute;left:15.5%;top:0;width:69%;aspect-ratio:918/768;display:block;filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
+        <img src="assets/hero/cupped-hands.webp" alt="" style="position:absolute;left:0;top:11.7%;width:100%;aspect-ratio:1020/687;display:block;clip-path:polygon(0 58%,22% 56%,40% 62%,50% 70%,60% 62%,78% 56%,100% 58%,100% 100%,0 100%)">
       </div>
       <div data-layer="8" style="position:absolute;left:0;top:73%;width:29%;aspect-ratio:574/387;transition:transform .3s ease-out;will-change:transform">
         <div style="position:absolute;inset:0;transform:rotate(-6deg)">
-          <img src="assets/hero/torn-newspaper.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
+          <img src="assets/hero/torn-newspaper.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 5px 9px rgba(21,21,21,.24))">
           <div style="position:absolute;left:30%;top:-10%;width:40%;height:26%;transform:rotate(-9deg);background:rgba(238,228,198,.88);clip-path:polygon(0 12%,4% 0,9% 10%,14% 0,86% 0,91% 12%,96% 0,100% 14%,98% 50%,100% 86%,95% 100%,90% 88%,85% 100%,14% 100%,9% 88%,4% 100%,0 86%,2% 50%);mix-blend-mode:multiply"><div style="position:absolute;inset:0;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 .35 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');opacity:.8"></div></div>
         </div>
       </div>
@@ -514,7 +544,7 @@ body.sticky-on .sticky-cta{display:block}
     </div>
 
     <!-- 16:9 sales video. data-youtube takes a YouTube ID; data-video takes a file path/URL. -->
-    <div class="slot slot-16 sh-pink" data-youtube="wdTwTUuvLaw" data-poster="assets/opt/frame-01.jpg" data-label="Sales video">
+    <div class="slot slot-16 sh-pink" data-youtube="wdTwTUuvLaw" data-poster="assets/opt/sales-cover.jpg" data-label="Sales video">
       <span class="slot-tag">Sales video · 16:9</span>
     </div>
 
@@ -622,7 +652,7 @@ body.sticky-on .sticky-cta{display:block}
 
     <div class="appr">
       <article class="appr-card">
-        <div class="appr-media" data-clip="assets/clips/a-readable.mp4" data-poster="assets/clips/a-readable-poster.jpg">
+        <div class="appr-media" data-clip="assets/clips/a-readable-lite.mp4" data-poster="assets/clips/a-readable-poster.jpg">
           <span class="appr-letter">A</span>
           <img src="assets/clips/a-readable-poster.jpg" alt="" loading="lazy" width="960" height="540">
         </div>
@@ -633,7 +663,7 @@ body.sticky-on .sticky-cta{display:block}
         </div>
       </article>
       <article class="appr-card">
-        <div class="appr-media" data-clip="assets/clips/b-attention.mp4" data-poster="assets/clips/b-attention-poster.jpg">
+        <div class="appr-media" data-clip="assets/clips/b-attention-lite.mp4" data-poster="assets/clips/b-attention-poster.jpg">
           <span class="appr-letter">B</span>
           <img src="assets/clips/b-attention-poster.jpg" alt="" loading="lazy" width="960" height="540">
         </div>
@@ -919,6 +949,21 @@ body.sticky-on .sticky-cta{display:block}
     });
   });
 
+  /* ---------------- phone / tablet menu ---------------- */
+  var menuBtn = $('#menu-btn'), nav = $('#nav');
+  if (menuBtn && nav) {
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.hdr')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+  }
+
   /* ---------------- scroll progress + sticky mobile CTA ---------------- */
   var prog = $('#prog'), hero = $('#hero'), contact = $('#contact');
   var onScroll = function () {
@@ -958,13 +1003,13 @@ body.sticky-on .sticky-cta{display:block}
   queue();
 
   /* ---------------- approach clips: muted autoplaying loops ----------------
-     Mounted up front with preload="metadata" so the file is ready; an
-     observer starts them slightly before they scroll in and pauses them once
-     they leave, so they are never sitting frozen on a first frame.          */
+     Nothing downloads until a clip is close to view; the observer then loads
+     and starts it, and pauses it once it leaves.                            */
   var media = $$('.appr-media[data-clip]');
 
   var wantPlay = function (v) {
     if (reduce && reduce.matches) return;        /* honour reduced motion */
+    if (!v.getAttribute('src')) v.src = v.parentNode.getAttribute('data-clip');
     var p = v.play();
     if (p && p.catch) {
       p.catch(function () {                      /* not buffered yet - retry once ready */
@@ -978,14 +1023,11 @@ body.sticky-on .sticky-cta{display:block}
 
   media.forEach(function (box) {
     var v = document.createElement('video');
-    v.src = box.getAttribute('data-clip');
     v.poster = box.getAttribute('data-poster') || '';
-    v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
-    v.preload = 'metadata';
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.setAttribute('loop', ''); v.setAttribute('autoplay', '');
-    /* autoplay is what actually starts these; the observer below only pauses
-       them off screen, so playback does not depend on it firing. */
+    v.setAttribute('loop', '');
     v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
     box.appendChild(v);
     box.__clip = v;
@@ -998,7 +1040,7 @@ body.sticky-on .sticky-cta{display:block}
         if (!v) return;
         if (en.isIntersecting) wantPlay(v); else v.pause();
       });
-    }, { threshold: 0, rootMargin: '150px 0px' });
+    }, { threshold: 0, rootMargin: '500px 0px' });
     media.forEach(function (m) { io.observe(m); });
   } else {
     media.forEach(function (m) { wantPlay(m.__clip); });
